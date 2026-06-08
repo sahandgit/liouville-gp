@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Quartic Density Pipeline"
+message: "If you use this code, please cite the repository and related manuscript/thesis work."
+type: software
+authors:
+  - family-names: Nikzat
+    given-names: Sahand
+version: 0.1.0
+license: MIT
+date-released: 2026-06-08
+repository-code: "https://github.com/sahandgit/quartic-density-pipeline"

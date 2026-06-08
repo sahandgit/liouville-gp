@@ -1,0 +1,49 @@
+# Fast CI/local smoke run.
+# This is intentionally tiny and is not a scientific production setting.
+dt: 0.05
+nsteps: 1
+n_particles: 40
+sigma_R: 0.5
+sigma_P: 1.0
+R_initial: -1.0
+P_initial: 0.5
+mass: 1.0
+lam: 1.0
+
+gp_backend: subset_exact_gp
+delta_fit: true
+subset_size: 10
+subset_strategy: kmeans
+subset_stride: 1
+
+n_inducing: 10
+train_epochs_fixed: 1
+train_epochs_all: 1
+patience: 2
+check_every: 1
+print_every: 100
+learning_rate: 0.01
+val_fraction: 0.2
+prediction_batch_size: 200
+warm_start: true
+
+use_projected_constraints: true
+use_filter: false
+snr_threshold: 0.1
+resample_threshold: 0.0
+clip_projected_density: false
+clip_negative_predictions: false
+mcmc_steps: 10
+mcmc_proposal_std: 0.5
+
+plot_stride: 0
+save_array_stride: 1
+output_dir: results
+plot_dpi: 100
+plot_ngrid: 60
+plot_pad: 0.2
+plot_levels: 20
+
+device: cpu
+dtype: float64
+seed: 42

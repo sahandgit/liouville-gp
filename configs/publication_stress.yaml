@@ -1,0 +1,60 @@
+# ============================================================
+# publication_stress.yaml
+# Heavier stress configuration for publication-style evidence.
+# Run this only after the two realistic validation configs pass.
+# ============================================================
+
+dt: 0.025
+nsteps: 80
+n_particles: 4000
+
+sigma_R: 0.5
+sigma_P: 1.0
+R_initial: -1.0
+P_initial: 0.5
+mass: 1.0
+lam: 1.0
+
+gp_backend: sparse_variational_gp
+delta_fit: true
+n_inducing: 100
+inducing_percentile: 0.75
+propagate_inducing: true
+
+subset_size: 600
+subset_strategy: kmeans
+subset_stride: 1
+
+train_epochs_fixed: 200
+train_epochs_all: 400
+patience: 10
+check_every: 20
+print_every: 50
+learning_rate: 0.01
+val_fraction: 0.15
+prediction_batch_size: 2000
+noise_lower: 1.0e-09
+noise_upper: 1.0e-05
+warm_start: true
+
+use_projected_constraints: true
+use_filter: true
+snr_threshold: 0.1
+resample_threshold: 0.0
+mcmc_steps: 500
+mcmc_proposal_std: 0.5
+
+clip_projected_density: false
+clip_negative_predictions: false
+
+plot_stride: 10
+save_array_stride: 2
+output_dir: results_publication_stress
+plot_dpi: 220
+plot_ngrid: 220
+plot_pad: 0.2
+plot_levels: 36
+
+device: auto
+dtype: float64
+seed: 42

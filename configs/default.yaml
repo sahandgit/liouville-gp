@@ -1,0 +1,100 @@
+# ============================================================
+# default.yaml
+# Quartic-density pipeline — default simulation configuration
+# ============================================================
+# All values below match the SimulationConfig dataclass defaults.
+# Edit any field here, or override individual fields on the CLI:
+#
+#   python scripts/run_quartic_density.py \
+#       --config configs/default.yaml \
+#       --gp_backend subset_exact_gp \
+#       --nsteps 60
+# ============================================================
+
+
+# ----------------------------------------------------------
+# Physical system
+# ----------------------------------------------------------
+# Quartic double-well:  H = P²/(2m) + R⁴/4 − λR²/2
+dt: 0.05               # time step (atomic units)
+nsteps: 40             # number of time steps
+n_particles: 4000      # Monte-Carlo phase-space samples
+sigma_R: 0.5           # initial Gaussian width in R
+sigma_P: 1.0           # initial Gaussian width in P
+R_initial: -1.0        # initial mean position
+P_initial: 0.5         # initial mean momentum
+mass: 1.0              # particle mass M
+lam: 1.0               # coupling constant λ (double-well depth)
+
+
+# ----------------------------------------------------------
+# GP backend
+# ----------------------------------------------------------
+# Choose one of:
+#   'sparse_variational_gp'  — inducing-point variational approximate GP
+#   'subset_exact_gp'        — exact GP on a selected data subset only
+#                              (NOT equivalent to full-data exact GP)
+gp_backend: sparse_variational_gp
+delta_fit: true          # fit δρ = ρ − ρ₀ (true) or full ρ (false)
+
+
+# --- sparse_variational_gp options ---
+n_inducing: 40           # number of inducing points
+inducing_percentile: 0.75  # KMeans region: percentile of particle cloud
+propagate_inducing: true   # advect inducing pts with H₀ (vs. re-run KMeans)
+
+
+# --- subset_exact_gp options ---
+# (exact only w.r.t. the selected subset, NOT the full dataset)
+subset_size: 400         # number of training points in the subset
+subset_strategy: kmeans  # 'random'|'kmeans'|'density_weighted'|'high_residual'|'hybrid'
+subset_stride: 1         # re-select subset every this many steps
+
+
+# ----------------------------------------------------------
+# GP training
+# ----------------------------------------------------------
+train_epochs_fixed: 2000   # phase-1 epochs (inducing pts fixed)
+train_epochs_all: 10000    # phase-2 epochs (all params trained)
+patience: 20               # early-stopping patience (in check_every units)
+check_every: 50            # validate every this many epochs
+print_every: 200           # print status every this many epochs
+learning_rate: 0.01        # Adam learning rate
+val_fraction: 0.15         # fraction of data held out for validation
+prediction_batch_size: 2000  # chunk size for grid/particle prediction
+noise_lower: 1.0e-09       # likelihood noise lower bound
+noise_upper: 1.0e-05       # likelihood noise upper bound
+warm_start: true           # reuse previous-step hyperparameters
+
+
+# ----------------------------------------------------------
+# Physics / algorithm flags
+# ----------------------------------------------------------
+use_projected_constraints: true   # normalization + energy + L² projection
+use_filter: true                  # SNR gate on GP predictions/gradients
+snr_threshold: 0.1                # gate = 1 − exp(−(SNR/threshold)²)
+resample_threshold: 0.9           # MCMC resampling when ESR falls below this
+clip_projected_density: false     # clipping breaks projection constraints; off by default
+clip_negative_predictions: false  # report signed artifacts honestly; off by default
+mcmc_steps: 1000                  # Metropolis-Hastings steps per resample
+mcmc_proposal_std: 0.5            # MH proposal standard deviation
+
+
+# ----------------------------------------------------------
+# Output control
+# ----------------------------------------------------------
+plot_stride: 5            # save density panels every N steps (0 = never)
+save_array_stride: 1      # save .npz arrays every N steps
+output_dir: results       # root output directory (timestamped subfolder created)
+plot_dpi: 200             # figure DPI
+plot_ngrid: 200           # density panel grid resolution
+plot_pad: 0.2             # fractional padding around particle cloud
+plot_levels: 30           # contour levels
+
+
+# ----------------------------------------------------------
+# Compute
+# ----------------------------------------------------------
+device: auto             # 'auto' selects CUDA if available, else CPU
+dtype: float64           # 'float64' (recommended) or 'float32'
+seed: 42                 # global random seed
