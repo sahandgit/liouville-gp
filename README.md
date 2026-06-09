@@ -2,8 +2,6 @@
 
 **LiouvilleGP** is a modular scientific Python pipeline for studying **Gaussian-process surrogate representations of Liouville phase-space density dynamics**. The current implementation uses a one-dimensional quartic/double-well Hamiltonian as a controlled benchmark for density evolution, density-correction learning, uncertainty-aware Gaussian-process regression, conservation diagnostics, and reproducible multi-step validation.
 
-The initial research pipeline was produced by **Jeremy Schofield** and was subsequently completed jointly with **Sahand Nikzat** in the **Chemical Physics Theory Group, University of Toronto**.
-
 LiouvilleGP is intended as a research-code foundation for surrogate modeling of phase-space density dynamics, with possible extensions toward quantum-classical Liouville dynamics, mapping-basis density evolution, and Gaussian-process-assisted scientific simulation.
 
 ---
